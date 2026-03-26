@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Rajkamal Jewellers - Premium Classic Jewellery for Elegant Moments">
+  <title>Rajkamal Jewellers | Premium Gold & Diamond Jewelry</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" href="css/styles.css" as="style">
+  <link rel="preload" href="js/app.js" as="script">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Critical CSS - Above the fold */
+    :root{--gold:#D4AF37;--maroon:#800020;--ivory:#FFFEF5;--black:#1A1A1A;--gray-100:#F8F8F8;--gray-200:#EEEEEE;--gray-500:#9E9E9E;--white:#FFFFFF}
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'Inter',sans-serif;font-size:16px;color:var(--black);background:var(--ivory)}
+    .header{background:var(--white);position:sticky;top:0;z-index:1000}
+    .header-top{background:var(--black);color:var(--white);padding:8px 0;font-size:14px}
+    .header-top .container{display:flex;justify-content:space-between;align-items:center}
+    .gold-rate-display{display:flex;align-items:center;gap:8px}
+    .gold-rate-display span:last-child{color:var(--gold);font-weight:600}
+    .main-header{padding:16px 0}
+    .main-header .container{display:flex;align-items:center;justify-content:space-between}
+    .logo{display:flex;align-items:center;gap:12px}
+    .logo-icon{width:50px;height:50px;background:linear-gradient(135deg,var(--gold),#B8962F);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--white);font-family:'Playfair Display',serif;font-size:24px;font-weight:bold}
+    .logo-text{font-family:'Playfair Display',serif;font-size:28px;color:var(--maroon)}
+    .logo-text span{color:var(--gold)}
+    .nav{display:flex;align-items:center;gap:32px}
+    .nav-links{display:flex;gap:24px;list-style:none}
+    .nav-links a{font-weight:500;color:var(--black);position:relative;padding:8px 0}
+    .nav-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:var(--gold);transition:width .3s ease}
+    .nav-links a:hover::after{width:100%}
+    .header-actions{display:flex;align-items:center;gap:24px}
+    .header-actions button{background:none;font-size:20px;color:var(--black);position:relative;padding:8px}
+    .cart-count{position:absolute;top:0;right:0;background:var(--maroon);color:var(--white);font-size:11px;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+    @media(max-width:992px){.nav-links{display:none}}
+  </style>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-top">
+      <div class="container">
+        <div class="header-top-left">
+          <span>Welcome to Rajkamal Jewellers</span>
+          <div class="gold-rate-display">
+            <span>24K Gold:</span>
+            <span id="gold24Rate" data-rate="7850">₹7,850/g</span>
+          </div>
+          <div class="gold-rate-display">
+            <span>22K Gold:</span>
+            <span id="gold22Rate" data-rate="7200">₹7,200/g</span>
+          </div>
+        </div>
+        <div class="header-top-right">
+          <span id="headerDate"></span>
+        </div>
+      </div>
+    </div>
+    <div class="main-header">
+      <div class="container">
+        <a href="#" class="logo" onclick="navigateTo('home')">
+          <div class="logo-icon">R</div>
+          <div class="logo-text">Rajkamal <span>Jewellers</span></div>
+        </a>
+        <nav class="nav">
+          <ul class="nav-links">
+            <li><a href="#" onclick="navigateTo('home')">Home</a></li>
+            <li><a href="#" onclick="navigateTo('products')">Collections</a></li>
+            <li><a href="#" onclick="navigateTo('products', 'Rings')">Rings</a></li>
+            <li><a href="#" onclick="navigateTo('products', 'Necklaces')">Necklaces</a></li>
+            <li><a href="#" onclick="navigateTo('track')">Track Order</a></li>
+          </ul>
+        </nav>
+        <div class="header-actions">
+          <button onclick="toggleSearch()" title="Search">🔍</button>
+          <button onclick="navigateTo('account')" title="Account">👤</button>
+          <button onclick="navigateTo('cart')" title="Cart">🛒<span class="cart-count" id="cartCount">0</span></button>
+        </div>
+        <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main id="mainContent">
+    <!-- Content will be dynamically loaded here -->
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="logo">
+            <div class="logo-icon">R</div>
+            <div class="logo-text">Rajkamal <span>Jewellers</span></div>
+          </a>
+          <p>Creating timeless elegance since 1985. Premium gold, diamond, and silver jewellery for every special moment.</p>
+          <div class="footer-social">
+            <a href="#" title="Facebook">f</a>
+            <a href="#" title="Instagram">ig</a>
+            <a href="#" title="Twitter">x</a>
+            <a href="#" title="YouTube">yt</a>
+          </div>
+        </div>
+        <div class="footer-column">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#" onclick="navigateTo('home')">Home</a></li>
+            <li><a href="#" onclick="navigateTo('products')">Collections</a></li>
+            <li><a href="#" onclick="navigateTo('about')">About Us</a></li>
+            <li><a href="#" onclick="navigateTo('contact')">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>Categories</h4>
+          <ul>
+            <li><a href="#" onclick="navigateTo('products', 'Rings')">Gold Rings</a></li>
+            <li><a href="#" onclick="navigateTo('products', 'Necklaces')">Diamond Necklaces</a></li>
+            <li><a href="#" onclick="navigateTo('products', 'Earrings')">Earrings</a></li>
+            <li><a href="#" onclick="navigateTo('products', 'Bracelets')">Bracelets</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>Contact</h4>
+          <ul>
+            <li>📍 MG Road, Mumbai, India</li>
+            <li>📞 +91 98765 43210</li>
+            <li>✉️ info@rajkamaljewellers.com</li>
+            <li>🕐 Mon-Sat: 10AM - 8PM</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2024 Rajkamal Jewellers. All rights reserved. | Crafted with ❤️</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Auth Modal -->
+  <div class="modal-overlay" id="authModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="authModalTitle">Login</h3>
+        <button class="modal-close" onclick="closeAuthModal()">×</button>
+      </div>
+      <div class="auth-error" id="authError"></div>
+      <form id="authForm">
+        <div class="form-group">
+          <label for="authEmail">Email</label>
+          <input type="email" id="authEmail" required>
+        </div>
+        <div class="form-group">
+          <label for="authPassword">Password</label>
+          <input type="password" id="authPassword" required>
+        </div>
+        <div class="form-group" id="authNameGroup" style="display: none;">
+          <label for="authName">Full Name</label>
+          <input type="text" id="authName">
+        </div>
+        <div class="form-group" id="authPhoneGroup" style="display: none;">
+          <label for="authPhone">Phone</label>
+          <input type="tel" id="authPhone">
+        </div>
+        <button type="submit" class="btn btn-primary" id="authSubmitBtn">Login</button>
+      </form>
+      <div class="auth-footer">
+        <p id="authToggleText">Don't have an account? <a href="#" onclick="toggleAuthMode()">Register</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product Modal -->
+  <div class="modal-overlay" id="productModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="productModalTitle">Add Product</h3>
+        <button class="modal-close" onclick="closeProductModal()">×</button>
+      </div>
+      <form id="productForm" enctype="multipart/form-data">
+        <input type="hidden" id="productId">
+        <div class="form-group">
+          <label for="productName">Product Name</label>
+          <input type="text" id="productName" required>
+        </div>
+        <div class="form-group">
+          <label for="productDescription">Description</label>
+          <textarea id="productDescription" rows="3"></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="productPrice">Price (₹)</label>
+            <input type="number" id="productPrice" required>
+          </div>
+          <div class="form-group">
+            <label for="productCategory">Category</label>
+            <select id="productCategory" required>
+              <option value="Rings">Rings</option>
+              <option value="Necklaces">Necklaces</option>
+              <option value="Earrings">Earrings</option>
+              <option value="Bracelets">Bracelets</option>
+              <option value="Pendants">Pendants</option>
+              <option value="Sets">Sets</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="productStock">Stock</label>
+            <input type="number" id="productStock" value="10">
+          </div>
+          <div class="form-group">
+            <label for="productImage">Image</label>
+            <input type="file" id="productImage" accept="image/*">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>
+            <input type="checkbox" id="productBestSeller"> Best Seller
+          </label>
+          <label>
+            <input type="checkbox" id="productFeatured" checked> Featured
+          </label>
+        </div>
+        <button type="submit" class="btn btn-primary">Save Product</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
